@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monesh | Future Web Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js for Subtle 3D Hero Canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#060813',
+                            card: 'rgba(15, 21, 45, 0.65)',
+                            cyan: '#00f3ff',
+                            purple: '#9d4edd',
+                            pink: '#ff007f'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#060813] text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- Ambient Background Glow Orbs -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[140px] animate-pulse-slow"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-blue-600/15 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-[#060813]/75 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 to-purple-600 flex items-center justify-center text-slate-950 font-display font-bold text-xl shadow-[0_0_15px_rgba(0,243,255,0.5)] group-hover:shadow-[0_0_25px_rgba(0,243,255,0.8)] transition-all">
+                        M
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-wider text-white">MONESH<span class="text-cyan-400">.DEV</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Home</a>
+                    <a href="#about" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">About</a>
+                    <a href="#skills" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Tech Stack</a>
+                    <a href="#projects" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Future Projects</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-[0_0_15px_rgba(0,243,255,0.3)] hover:shadow-[0_0_25px_rgba(157,78,221,0.6)] transition-all">
+                        Connect
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-cyan-400 hover:bg-white/5 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0a0f24]/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400">Home</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400">About</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400">Tech Stack</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400">Future Projects</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-center bg-gradient-to-r from-cyan-500 to-purple-600 text-white mt-4">Initiate Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+
+        <!-- HERO SECTION -->
+        <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+            <!-- 3D Particle Canvas Container -->
+            <div id="hero-canvas-container" class="absolute inset-0 z-0 opacity-70 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-12 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Hero Left Text -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-cyan-500/30 backdrop-blur-md">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                            <span class="text-xs sm:text-sm font-medium tracking-wider text-cyan-300 uppercase">System Online • Next-Gen Architecture</span>
+                        </div>
+
+                        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-tight">
+                            Hi, I'm <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 drop-shadow-[0_0_20px_rgba(0,243,255,0.3)]">Monesh</span>
+                        </h1>
+
+                        <div class="h-10 sm:h-12 flex items-center justify-center lg:justify-start">
+                            <p class="font-display text-xl sm:text-3xl font-semibold text-slate-200">
+                                <span id="typed-subtitle" class="text-cyan-400 drop-shadow-[0_0_12px_rgba(0,243,255,0.6)]">Future Web Developer</span><span class="animate-pulse text-purple-400">_</span>
+                            </p>
+                        </div>
+
+                        <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Engineering spatial interfaces, AI-integrated web ecosystems, and ultra-responsive digital experiences built for the next decade of the internet.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#projects" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 shadow-[0_0_25px_rgba(0,243,255,0.45)] hover:shadow-[0_0_35px_rgba(0,243,255,0.75)] transition-all flex items-center justify-center gap-2">
+                                <span>Explore Projects</span>
+                                <i class="fas fa-arrow-right text-sm"></i>
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-purple-500/50 backdrop-blur-md transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-terminal text-purple-400"></i>
+                                <span>Start Collaboration</span>
+                            </a>
+                        </div>
+
+                        <!-- Quick Metrics -->
+                        <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                            <div>
+                                <div class="font-display text-2xl sm:text-3xl font-bold text-white">99.9<span class="text-cyan-400">%</span></div>
+                                <div class="text-xs text-slate-400 mt-1">Lighthouse Score</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-2xl sm:text-3xl font-bold text-white">3D<span class="text-purple-400">/</span>AI</div>
+                                <div class="text-xs text-slate-400 mt-1">Native Integration</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-2xl sm:text-3xl font-bold text-white">60<span class="text-cyan-400">FPS</span></div>
+                                <div class="text-xs text-slate-400 mt-1">Fluid Motion</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right Holographic Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-md animate-float">
+                            <!-- Outer Neon Ring -->
+                            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500 via-purple-600 to-cyan-500 opacity-50 blur-lg"></div>
+                            
+                            <!-- Glass Card -->
+                            <div class="relative rounded-3xl bg-[#0b1026]/85 backdrop-blur-xl border border-white/15 p-6 sm:p-8 shadow-2xl">
+                                <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                    </div>
+                                    <span class="text-xs font-mono text-cyan-400">monesh.config.ts</span>
+                                </div>
+
+                                <div class="py-5 font-mono text-xs sm:text-sm space-y-2.5 text-slate-300">
+                                    <p><span class="text-purple-400">const</span> <span class="text-cyan-300">developer</span> = {</p>
+                                    <p class="pl-4">name: <span class="text-emerald-300">'Monesh'</span>,</p>
+                                    <p class="pl-4">role: <span class="text-emerald-300">'Future Web Developer'</span>,</p>
+                                    <p class="pl-4">focus: [</p>
+                                    <p class="pl-8 text-amber-300">'Spatial Web & WebGL',</p>
+                                    <p class="pl-8 text-amber-300">'Autonomous AI Interfaces',</p>
+                                    <p class="pl-8 text-amber-300">'Edge-First Architecture'</p>
+                                    <p class="pl-4">],</p>
+                                    <p class="pl-4">status: <span class="text-cyan-400">'Ready to Innovate'</span></p>
+                                    <p>};</p>
+                                </div>
+
+                                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                                    <span class="flex items-center gap-1.5">
+                                        <i class="fas fa-microchip text-purple-400"></i> WebGPU Accelerated
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">v2026.4</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT ME SECTION -->
+        <section id="about" class="py-20 sm:py-28 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-cyan-400">01 // Identity & Vision</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Architecting the Future Web</h2>
+                    <p class="text-slate-400 mt-4 text-base sm:text-lg">
+                        Bridging human intuition with machine intelligence through clean code, immersive visuals, and resilient architecture.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Main Bio Glass Panel -->
+                    <div class="lg:col-span-7 rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 sm:p-10 flex flex-col justify-between hover:border-cyan-500/30 transition-all">
+                        <div class="space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-semibold">
+                                <i class="fas fa-sparkles"></i> Next-Gen Mindset
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                                Beyond Static Pages: Building Living Digital Ecosystems
+                            </h3>
+                            <p class="text-slate-300 leading-relaxed">
+                                I'm <strong class="text-white">Monesh</strong>, a forward-thinking web developer obsessed with pushing browser capabilities to their absolute limit. Rather than simply building traditional websites, I craft interactive environments where real-time 3D graphics, generative AI workflows, and tactile micro-interactions converge.
+                            </p>
+                            <p class="text-slate-400 leading-relaxed">
+                                From zero-latency edge applications to WebGPU-powered visualizers, every line of modern JavaScript and TypeScript I write is engineered for speed, accessibility, and aesthetic precision.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 mt-8 border-t border-white/10">
+                            <div class="p-3 rounded-2xl bg-white/5 text-center">
+                                <i class="fas fa-brain text-cyan-400 text-xl mb-2"></i>
+                                <div class="text-xs font-semibold text-white">AI Integration</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white/5 text-center">
+                                <i class="fas fa-cube text-purple-400 text-xl mb-2"></i>
+                                <div class="text-xs font-semibold text-white">3D Spatial Web</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white/5 text-center">
+                                <i class="fas fa-wand-magic-sparkles text-pink-400 text-xl mb-2"></i>
+                                <div class="text-xs font-semibold text-white">Fluid UI/UX</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white/5 text-center">
+                                <i class="fas fa-bolt text-amber-400 text-xl mb-2"></i>
+                                <div class="text-xs font-semibold text-white">Modern JS/TS</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Pillars Stack -->
+                    <div class="lg:col-span-5 space-y-6 flex flex-col justify-between">
+                        <div class="rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:border-cyan-400/40 transition-all">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                                    <i class="fas fa-robot text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display text-lg font-bold text-white">AI-First Web Experiences</h4>
+                                    <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                        Integrating streaming LLMs, semantic search, and adaptive interfaces that personalize dynamically to user intent.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:border-purple-400/40 transition-all">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                                    <i class="fas fa-vr-cardboard text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display text-lg font-bold text-white">Interactive 3D & Shaders</h4>
+                                    <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                        Harnessing Three.js, WebGL, and custom GLSL shaders to bring depth, physics, and cinematic motion directly into the DOM.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:border-blue-400/40 transition-all">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                                    <i class="fas fa-layer-group text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display text-lg font-bold text-white">Precision UI Engineering</h4>
+                                    <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                        Obsessive attention to typography, glassmorphism, micro-animations, and responsive layouts across every viewport.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECH STACK & SKILLS GRID -->
+        <section id="skills" class="py-20 sm:py-28 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-purple-400">02 // Arsenal & Capabilities</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Tech Stack & Future Skills</h2>
+                    <p class="text-slate-400 mt-4 text-base sm:text-lg">
+                        A curated suite of foundational web standards and frontier graphics/AI technologies.
+                    </p>
+                </div>
+
+                <!-- 8-Card Responsive Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Skill 1: HTML5 -->
+                    <div class="group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:-translate-y-1.5 hover:border-orange-500/50 hover:shadow-[0_10px_30px_rgba(249,115,22,0.15)] transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-orange-500/15 flex items-center justify-center text-orange-400 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-html5"></i>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">Semantic</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">HTML5</h3>
+                        <p class="text-sm text-slate-400 mt-2">Accessible, SEO-engineered semantic markup & modern Web Components.</p>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full mt-5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-orange-400 to-amber-500 h-full rounded-full w-[98%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2: CSS3 -->
+                    <div class="group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:-translate-y-1.5 hover:border-sky-500/50 hover:shadow-[0_10px_30px_rgba(14,165,233,0.15)] transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 flex items-center justify-center text-sky-400 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-css3-alt"></i>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">Spatial UI</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">CSS3 & Tailwind</h3>
+                        <p class="text-sm text-slate-400 mt-2">Glassmorphism, fluid Grid/Flex layouts, custom keyframe motion & design tokens.</p>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full mt-5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-sky-400 to-cyan-400 h-full rounded-full w-[96%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3: JavaScript -->
+                    <div class="group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:-translate-y-1.5 hover:border-yellow-400/50 hover:shadow-[0_10px_30px_rgba(250,204,21,0.15)] transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-yellow-400/15 flex items-center justify-center text-yellow-300 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-js"></i>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">ES2026+</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">JavaScript / TS</h3>
+                        <p class="text-sm text-slate-400 mt-2">Async architecture, Web Workers, type-safe state machines & reactive engines.</p>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full mt-5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-yellow-300 to-amber-500 h-full rounded-full w-[95%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4: React -->
+                    <div class="group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:-translate-y-1.5 hover:border-cyan-400/50 hover:shadow-[0_10px_30px_rgba(0,243,255,0.15)] transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 flex items-center justify-center text-cyan-400 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-react"></i>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">Component UI</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">React 19</h3>
+                        <p class="text-sm text-slate-400 mt-2">Concurrent rendering, custom hooks, Framer Motion & modular design systems.</p>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full mt-5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-full rounded-full w-[94%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 5: Next.js -->
+                    <div class="group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:-translate-y-1.5 hover:border-white/40 hover:shadow-[0_10px_30px_rgba(255,255,255,0.1)] transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-white text-xl font-display font-bold group-hover:scale-110 transition-transform">
+                                N
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">Full-Stack</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">Next.js</h3>
+                        <p class="text-sm text-slate-400 mt-2">Server Actions, Edge streaming, hybrid SSR/ISR & ultra-fast global routing.</p>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full mt-5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-slate-200 to-cyan-300 h-full rounded-full w-[92%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 6: Node.js -->
+                    <div class="group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-500/50 hover:shadow-[0_10px_30px_rgba(16,185,129,0.15)] transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-node-js"></i>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">Runtime</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">Node.js</h3>
+                        <p class="text-sm text-slate-400 mt-2">Event-driven microservices, WebSockets, real-time APIs & scalable backends.</p>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full mt-5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-emerald-400 to-teal-500 h-full rounded-full w-[90%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 7: WebGL / Three.js -->
+                    <div class="group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-[0_10px_30px_rgba(157,78,221,0.2)] transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/15 flex items-center justify-center text-purple-400 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <span class="text-xs font-mono text-purple-300">3D Engine</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">WebGL / Three.js</h3>
+                        <p class="text-sm text-slate-400 mt-2">Interactive 3D scenes, particle physics, custom shaders & spatial product showcases.</p>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full mt-5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-purple-400 to-pink-500 h-full rounded-full w-[89%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 8: AI / WebGPU -->
+                    <div class="group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 hover:-translate-y-1.5 hover:border-pink-500/50 hover:shadow-[0_10px_30px_rgba(255,0,127,0.2)] transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-pink-500/15 flex items-center justify-center text-pink-400 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <span class="text-xs font-mono text-pink-300">Frontier</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">AI / WebGPU</h3>
+                        <p class="text-sm text-slate-400 mt-2">In-browser neural inference, LLM streaming UIs & GPU compute pipelines.</p>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full mt-5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 h-full rounded-full w-[88%]"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED FUTURE PROJECTS SHOWCASE -->
+        <section id="projects" class="py-20 sm:py-28 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <span class="text-xs font-semibold tracking-widest uppercase text-cyan-400">03 // Selected Works</span>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Featured Future Projects</h2>
+                    </div>
+
+                    <!-- Interactive Category Filter Tabs -->
+                    <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+                        <button data-filter="all" class="project-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 text-slate-950 transition-all">All Systems</button>
+                        <button data-filter="ai" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">AI & Neural</button>
+                        <button data-filter="3d" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">3D / WebGL</button>
+                        <button data-filter="web" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">Next-Gen Web</button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project 1 -->
+                    <article data-category="ai" class="project-card group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 overflow-hidden flex flex-col justify-between hover:border-cyan-400/50 transition-all duration-300">
+                        <div>
+                            <!-- Visual Banner -->
+                            <div class="relative h-52 overflow-hidden bg-gradient-to-br from-cyan-950 via-[#0d1536] to-purple-950 p-6 flex flex-col justify-between">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,243,255,0.25),transparent_60%)]"></div>
+                                <div class="relative flex justify-between items-center">
+                                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-400/20 text-cyan-300 border border-cyan-400/30">AI // LLM Studio</span>
+                                    <i class="fas fa-brain text-cyan-400/70 text-2xl group-hover:scale-110 transition-transform"></i>
+                                </div>
+                                <div class="relative">
+                                    <div class="font-mono text-xs text-cyan-300/80 mb-1">NEURAL CANVAS v3</div>
+                                    <div class="h-2 w-2/3 bg-cyan-400/30 rounded-full overflow-hidden">
+                                        <div class="h-full w-4/5 bg-cyan-400 animate-pulse"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6 sm:p-7">
+                                <h3 class="font-display text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">AetherMind AI Studio</h3>
+                                <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                                    A real-time multimodal workspace powered by WebGPU and streaming AI agents that generate interactive UI components from natural voice and text prompts.
+                                </p>
+                                <div class="flex flex-wrap gap-2 mt-5">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">Next.js</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">WebGPU</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">TypeScript</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 sm:px-7 pb-6 pt-2 flex items-center gap-3">
+                            <button onclick="openProjectModal(0)" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,243,255,0.25)]">
+                                <i class="fas fa-eye"></i> Live Preview
+                            </button>
+                            <button onclick="openProjectModal(0)" aria-label="Inspect Architecture" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyan-400 transition-all">
+                                <i class="fas fa-code"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article data-category="3d" class="project-card group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 overflow-hidden flex flex-col justify-between hover:border-purple-400/50 transition-all duration-300">
+                        <div>
+                            <!-- Visual Banner -->
+                            <div class="relative h-52 overflow-hidden bg-gradient-to-br from-purple-950 via-[#120d2e] to-pink-950 p-6 flex flex-col justify-between">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(157,78,221,0.35),transparent_60%)]"></div>
+                                <div class="relative flex justify-between items-center">
+                                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-400/20 text-purple-300 border border-purple-400/30">3D // Spatial Web</span>
+                                    <i class="fas fa-cube text-purple-400/70 text-2xl group-hover:rotate-12 transition-transform"></i>
+                                </div>
+                                <div class="relative">
+                                    <div class="font-mono text-xs text-purple-300/80 mb-1">SHADER ENGINE 60FPS</div>
+                                    <div class="flex gap-1.5">
+                                        <span class="h-2 w-8 bg-purple-400 rounded-full"></span>
+                                        <span class="h-2 w-12 bg-pink-400/60 rounded-full"></span>
+                                        <span class="h-2 w-6 bg-cyan-400/60 rounded-full"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6 sm:p-7">
+                                <h3 class="font-display text-2xl font-bold text-white group-hover:text-purple-400 transition-colors">NebulaOS 3D Dashboard</h3>
+                                <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                                    Spatial telemetry and cloud infrastructure visualizer built with Three.js and custom GLSL shaders, allowing gesture-based inspection of global server nodes.
+                                </p>
+                                <div class="flex flex-wrap gap-2 mt-5">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">Three.js</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">WebGL</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">React</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 sm:px-7 pb-6 pt-2 flex items-center gap-3">
+                            <button onclick="openProjectModal(1)" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-400 hover:to-pink-500 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(157,78,221,0.3)]">
+                                <i class="fas fa-eye"></i> Live Preview
+                            </button>
+                            <button onclick="openProjectModal(1)" aria-label="Inspect Architecture" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-purple-400 transition-all">
+                                <i class="fas fa-code"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article data-category="web" class="project-card group rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 overflow-hidden flex flex-col justify-between hover:border-cyan-400/50 transition-all duration-300">
+                        <div>
+                            <!-- Visual Banner -->
+                            <div class="relative h-52 overflow-hidden bg-gradient-to-br from-slate-900 via-[#0a1d36] to-cyan-950 p-6 flex flex-col justify-between">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,243,255,0.25),transparent_60%)]"></div>
+                                <div class="relative flex justify-between items-center">
+                                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">EDGE // DeFi & Web</span>
+                                    <i class="fas fa-bolt text-cyan-400/70 text-2xl group-hover:scale-110 transition-transform"></i>
+                                </div>
+                                <div class="relative">
+                                    <div class="font-mono text-xs text-emerald-300/80 mb-1">SUB-15MS LATENCY</div>
+                                    <div class="grid grid-cols-4 gap-1.5">
+                                        <div class="h-1.5 bg-cyan-400 rounded-full"></div>
+                                        <div class="h-1.5 bg-cyan-400 rounded-full"></div>
+                                        <div class="h-1.5 bg-cyan-400 rounded-full"></div>
+                                        <div class="h-1.5 bg-white/20 rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6 sm:p-7">
+                                <h3 class="font-display text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">ChronoPulse Edge Protocol</h3>
+                                <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                                    Ultra-low-latency collaborative canvas and financial analytics platform utilizing Edge Workers, CRDT state sync, and fluid glassmorphic data charts.
+                                </p>
+                                <div class="flex flex-wrap gap-2 mt-5">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">Node.js</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">WebSockets</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">Tailwind</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 sm:px-7 pb-6 pt-2 flex items-center gap-3">
+                            <button onclick="openProjectModal(2)" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,243,255,0.25)]">
+                                <i class="fas fa-eye"></i> Live Preview
+                            </button>
+                            <button onclick="openProjectModal(2)" aria-label="Inspect Architecture" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyan-400 transition-all">
+                                <i class="fas fa-code"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-20 sm:py-28 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-gradient-to-br from-white/[0.05] to-white/[0.01] backdrop-blur-2xl border border-white/10 p-6 sm:p-12 lg:p-16 relative overflow-hidden">
+                    <!-- Decorative Corner Glow -->
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/20 rounded-full blur-[90px] pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-purple-600/20 rounded-full blur-[90px] pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+                        <!-- Contact Info -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <span class="text-xs font-semibold tracking-widest uppercase text-cyan-400">04 // Transmission</span>
+                            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white">Let's Build the Future Together</h2>
+                            <p class="text-slate-400 leading-relaxed">
+                                Have a visionary concept, an AI-driven web application, or an interactive 3D experience in mind? Send a direct signal to Monesh.
+                            </p>
+
+                            <div class="space-y-4 pt-4">
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                                    <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-xs text-slate-400">Direct Frequency</div>
+                                        <div class="text-sm font-medium text-white truncate">hello@monesh.dev</div>
+                                    </div>
+                                    <button onclick="copyEmail()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500 hover:text-slate-950 text-xs font-semibold transition-all">
+                                        Copy
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                                    <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">Base Coordinates</div>
+                                        <div class="text-sm font-medium text-white">Global / Remote • Earth</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Social Links -->
+                            <div class="pt-4">
+                                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Network Nodes</div>
+                                <div class="flex items-center gap-3">
+                                    <a href="#contact" onclick="showToast('GitHub profile link copied!')" aria-label="GitHub" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-cyan-400 hover:text-slate-950 border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+                                        <i class="fab fa-github text-lg"></i>
+                                    </a>
+                                    <a href="#contact" onclick="showToast('LinkedIn profile link copied!')" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-cyan-400 hover:text-slate-950 border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+                                        <i class="fab fa-linkedin-in text-lg"></i>
+                                    </a>
+                                    <a href="#contact" onclick="showToast('X / Twitter handle copied!')" aria-label="X Twitter" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-purple-500 hover:text-white border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+                                        <i class="fab fa-twitter text-lg"></i>
+                                    </a>
+                                    <a href="#contact" onclick="showToast('Discord tag: monesh.dev')" aria-label="Discord" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-purple-500 hover:text-white border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+                                        <i class="fab fa-discord text-lg"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Message Form -->
+                        <div class="lg:col-span-7">
+                            <form id="contact-form" class="space-y-5 bg-[#060813]/60 p-6 sm:p-8 rounded-3xl border border-white/10">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Your Name</label>
+                                        <input type="text" id="sender-name" required placeholder="Alex Vance" class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all">
+                                    </div>
+                                    <div>
+                                        <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Your Email</label>
+                                        <input type="email" id="sender-email" required placeholder="alex@cybercorp.io" class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="project-type" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Mission Objective</label>
+                                    <select id="project-type" class="w-full px-4 py-3.5 rounded-xl bg-[#0d132b] border border-white/10 text-white focus:outline-none focus:border-purple-400 transition-all">
+                                        <option value="Next-Gen Web Application">Next-Gen Web Application</option>
+                                        <option value="AI / LLM Interface Integration">AI / LLM Interface Integration</option>
+                                        <option value="3D WebGL / Interactive Experience">3D WebGL / Interactive Experience</option>
+                                        <option value="Full-Stack Collaboration">Full-Stack Collaboration</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Transmission Payload</label>
+                                    <textarea id="sender-message" rows="4" required placeholder="Tell Monesh about your project vision, timeline, and goals..." class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-4 px-6 rounded-2xl font-display font-bold text-base bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 text-slate-950 hover:opacity-95 shadow-[0_0_25px_rgba(0,243,255,0.35)] transition-all flex items-center justify-center gap-2">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Transmit Message</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-10 relative z-10 bg-[#050711]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                <span class="font-display font-bold text-white">MONESH.DEV</span>
+                <span>• Future Web Developer</span>
+            </div>
+            <p>© 2026 Monesh. Engineered with Spatial Precision.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE PROJECT LIVE PREVIEW MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-lg">
+        <div class="relative w-full max-w-3xl rounded-3xl bg-[#0b1026] border border-cyan-500/30 shadow-[0_0_50px_rgba(0,243,255,0.2)] overflow-hidden">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
+                <div class="flex items-center gap-3">
+                    <span id="modal-badge" class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">LIVE SANDBOX</span>
+                    <h3 id="modal-title" class="font-display text-lg sm:text-xl font-bold text-white">Project Title</h3>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Close Modal" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 flex items-center justify-center transition-all">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Modal Interactive Simulation Sandbox -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div id="modal-visual" class="rounded-2xl bg-[#060813] border border-white/10 p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-4">
+                        <span>INTERACTIVE TELEMETRY PREVIEW</span>
+                        <span class="text-emerald-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ACTIVE</span>
+                    </div>
+                    <!-- Interactive Simulated Output -->
+                    <div id="modal-sandbox-content" class="space-y-4">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Architecture Overview</h4>
+                    <p id="modal-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                    <button onclick="closeProjectModal()" class="px-6 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm transition-all">
+                        Close Preview
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST NOTIFICATION -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#0d1430]/95 backdrop-blur-xl border border-cyan-400/40 shadow-[0_0_25px_rgba(0,243,255,0.25)] text-white text-sm font-medium">
+            <i class="fas fa-check-circle text-cyan-400 text-lg"></i>
+            <span id="toast-message">Action completed successfully.</span>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Typing Subtitle Animation
+        const subtitles = [
+            "Future Web Developer",
+            "Spatial 3D & WebGL Architect",
+            "AI-Driven Interface Engineer",
+            "Next-Gen Full-Stack Creator"
+        ];
+        let subtitleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedElement = document.getElementById('typed-subtitle');
+
+        function typeSubtitleLoop() {
+            const currentText = subtitles[subtitleIndex];
+            
+            if (isDeleting) {
+                typedElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typingSpeed = isDeleting ? 45 : 85;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typingSpeed = 2000; // Pause at full word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                subtitleIndex = (subtitleIndex + 1) % subtitles.length;
+                typingSpeed = 400;
+            }
+
+            setTimeout(typeSubtitleLoop, typingSpeed);
+        }
+
+        // 3. Project Filtering Tabs
+        const filterBtns = document.querySelectorAll('.project-filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-cyan-400', 'text-slate-950');
+                    b.classList.add('text-slate-300');
+                });
+                btn.classList.add('bg-cyan-400', 'text-slate-950');
+                btn.classList.remove('text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. Interactive Project Modal Data & Controls
+        const projectsData = [
+            {
+                title: "AetherMind AI Studio",
+                badge: "AI // WEBGPU SANDBOX",
+                desc: "Engineered by Monesh to merge browser-native WebGPU tensor execution with streaming LLM UI generation. Users can describe complex dashboards and watch reactive React/Tailwind layouts compile in real time with sub-50ms token streaming.",
+                tags: ["Next.js", "WebGPU", "TypeScript", "Streaming AI"],
+                sandboxHTML: `
+                    <div class="p-4 rounded-xl bg-white/5 border border-cyan-500/20 font-mono text-xs space-y-2">
+                        <div class="text-cyan-400">&gt; Prompt: "Generate quantum telemetry widget"</div>
+                        <div class="text-slate-300">&gt; WebGPU Shader Pipeline: <span class="text-emerald-400">Compiled (14.2ms)</span></div>
+                        <div class="grid grid-cols-3 gap-2 pt-2">
+                            <div class="p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-center">
+                                <div class="text-slate-400 text-[10px]">TOKENS/SEC</div>
+                                <div class="text-white font-bold text-sm mt-0.5">148.4</div>
+                            </div>
+                            <div class="p-3 rounded-lg bg-purple-500/10 border border-purple-500/30 text-center">
+                                <div class="text-slate-400 text-[10px]">VRAM LOAD</div>
+                                <div class="text-white font-bold text-sm mt-0.5">1.2 GB</div>
+                            </div>
+                            <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-center">
+                                <div class="text-slate-400 text-[10px]">UI SYNC</div>
+                                <div class="text-white font-bold text-sm mt-0.5">60 FPS</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "NebulaOS 3D Dashboard",
+                badge: "3D // WEBGL ENGINE",
+                desc: "A spatial operations command center utilizing Three.js instanced meshes and custom vertex shaders to render 25,000+ live global network nodes smoothly on both mobile and desktop viewports.",
+                tags: ["Three.js", "GLSL Shaders", "React", "Spatial UX"],
+                sandboxHTML: `
+                    <div class="p-4 rounded-xl bg-white/5 border border-purple-500/20 font-mono text-xs space-y-3">
+                        <div class="flex justify-between text-purple-300">
+                            <span>RENDER_TARGET: WEBGL_2.0</span>
+                            <span>DRAW_CALLS: 12</span>
+                        </div>
+                        <div class="h-20 rounded-xl bg-gradient-to-r from-purple-900/40 via-cyan-900/40 to-pink-900/40 border border-white/10 flex items-center justify-around px-4">
+                            <div class="w-10 h-10 rounded-full border-2 border-cyan-400 animate-spin"></div>
+                            <div class="text-center">
+                                <div class="text-white font-bold">25,600 ACTIVE NODES</div>
+                                <div class="text-cyan-300 text-[10px]">GPU Instancing Enabled</div>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl border-2 border-purple-400 animate-pulse"></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "ChronoPulse Edge Protocol",
+                badge: "EDGE // REAL-TIME WEB",
+                desc: "Built for zero-latency distributed collaboration. Combines Edge runtime caching, Conflict-Free Replicated Data Types (CRDTs), and hardware-accelerated glassmorphic charts.",
+                tags: ["Node.js", "Edge Workers", "WebSockets", "Tailwind CSS"],
+                sandboxHTML: `
+                    <div class="p-4 rounded-xl bg-white/5 border border-emerald-500/20 font-mono text-xs space-y-2">
+                        <div class="flex justify-between text-emerald-300">
+                            <span>EDGE_REGION: GLOBAL_ANYCAST</span>
+                            <span>PING: 11ms</span>
+                        </div>
+                        <div class="space-y-1.5 pt-2">
+                            <div class="flex justify-between text-[11px] text-slate-300"><span>Tokyo Node</span><span>9ms</span></div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full"><div class="w-[95%] h-full bg-cyan-400 rounded-full"></div></div>
+                            <div class="flex justify-between text-[11px] text-slate-300"><span>Frankfurt Node</span><span>12ms</span></div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full"><div class="w-[91%] h-full bg-purple-400 rounded-full"></div></div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        const projectModal = document.getElementById('project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalTags = document.getElementById('modal-tags');
+        const modalSandbox = document.getElementById('modal-sandbox-content');
+
+        function openProjectModal(index) {
+            const project = projectsData[index];
+            modalTitle.textContent = project.title;
+            modalBadge.textContent = project.badge;
+            modalDesc.textContent = project.desc;
+            modalSandbox.innerHTML = project.sandboxHTML;
+            modalTags.innerHTML = project.tags.map(tag => 
+                `<span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/5 text-cyan-300 border border-white/10">${tag}</span>`
+            ).join('');
+
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+        }
+
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeProjectModal();
+        });
+
+        // 5. Toast Notification & Clipboard Utility
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function copyEmail() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'hello@monesh.dev';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Email copied: hello@monesh.dev');
+        }
+
+        // 6. Interactive Contact Form Handler
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value;
+            showToast(`Transmission received, ${name}! Monesh will respond shortly.`);
+            this.reset();
+        });
+
+        // 7. Three.js Subtle Futuristic Particle Field in Hero
+        function initHeroThreeJS() {
+            const container = document.getElementById('hero-canvas-container');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 30;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Create Cyber Particle Geometry
+            const particleCount = 140;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+
+            const colorCyan = new THREE.Color('#00f3ff');
+            const colorPurple = new THREE.Color('#9d4edd');
+
+            for (let i = 0; i < particleCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 60;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 40;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 30;
+
+                const mixedColor = Math.random() > 0.5 ? colorCyan : colorPurple;
+                colors[i * 3] = mixedColor.r;
+                colors[i * 3 + 1] = mixedColor.g;
+                colors[i * 3 + 2] = mixedColor.b;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const material = new THREE.PointsMaterial({
+                size: 0.45,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.85
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            // Subtle Wireframe Icosahedron
+            const geoShape = new THREE.IcosahedronGeometry(9, 1);
+            const matShape = new THREE.MeshBasicMaterial({
+                color: 0x00f3ff,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.08
+            });
+            const wireMesh = new THREE.Mesh(geoShape, matShape);
+            wireMesh.position.set(10, 0, -5);
+            scene.add(wireMesh);
+
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                particles.rotation.y += 0.0012;
+                particles.rotation.x += 0.0005;
+                wireMesh.rotation.y -= 0.002;
+                wireMesh.rotation.x += 0.001;
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        }
+
+        // Initialize on Window Load
+        window.onload = function() {
+            typeSubtitleLoop();
+            initHeroThreeJS();
+        };
+    </script>
+</body>
+</html>
